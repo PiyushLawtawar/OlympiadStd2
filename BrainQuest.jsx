@@ -352,7 +352,233 @@ const PAST_PAPERS = [
   },
 ];
 
-const DIFFICULTY_RANK = { "Easy": 1, "Easy+": 2, "Medium": 3, "Medium+": 4, "Challenging": 5, "Olympiad Challenge": 6 };
+/* ======================= INTERNATIONAL ROUND — ADVANCED QUESTION BANK =======================
+   For kids who have cleared the Zonal round and are preparing for the International round.
+   Harder syllabus (fractions/decimals, HCF-LCM, geometry, direction sense, data handling,
+   profit-loss, HOTS) and an International-style mock with sectioned scoring. Always unlocked —
+   no need to re-earn access after qualifying. */
+
+const INTERNATIONAL_ZONES = [
+  {
+    id: "reasoningRealm",
+    name: "Reasoning Realm",
+    emoji: "🧭",
+    color: "#6C5CE7",
+    category: "Logical Reasoning (Advanced)",
+    blurb: "Direction sense, ranking, coding & series — reasoning taken further",
+    thinksheets: [
+      {
+        id: "ir1",
+        title: "Direction & Ranking Pro",
+        difficulty: "International",
+        skill: "Direction Sense & Ranking",
+        questions: [
+          { prompt: "Karan is facing North. He turns 90° clockwise, then another 90° clockwise. Which direction is he facing now?", visual: "North → 90°CW → 90°CW → ?", options: ["North", "South", "East", "West"], correct: 1, explanation: "Turning 90° clockwise from North gives East. Turning another 90° clockwise from East gives South.", takeaway: "Track each turn one at a time — don't jump straight to the final answer.", skill: "Direction Sense" },
+          { prompt: "Arjun starts at a point and walks 8 km towards East. He then turns back and walks 3 km. How far is he from the starting point, and in which direction?", visual: "8 km East, then 3 km back (West)", options: ["5 km East", "5 km West", "11 km East", "3 km East"], correct: 0, explanation: "Walking back means going West. 8 km East minus 3 km West leaves him 8−3=5 km East of the start.", takeaway: "\"Turning back\" reverses direction — subtract the second distance from the first.", skill: "Direction Sense" },
+          { prompt: "In a class of 40 students, Meera is ranked 14th from the top. What is her rank from the bottom?", visual: "40 − 14 + 1 = ?", options: ["25", "26", "27", "28"], correct: 2, explanation: "Rank from the bottom = total students − rank from top + 1 = 40 − 14 + 1 = 27.", takeaway: "Always add 1 when converting a rank from one end to the other — otherwise the person gets counted twice.", skill: "Ranking" },
+          { prompt: "Pointing to a photograph, Karan said, 'She is the daughter of my grandfather's only son.' How is the girl related to Karan?", visual: null, options: ["Sister", "Daughter", "Cousin", "Niece"], correct: 0, explanation: "Karan's grandfather's only son is Karan's father (since Karan himself is a son of that grandfather). The daughter of Karan's father is Karan's sister.", takeaway: "Rebuild the family tree one relationship at a time, starting from the person speaking.", skill: "Blood Relations" },
+          { prompt: "In a race of 30 runners, Dev finished 9th from the last. How many runners finished before Dev?", visual: "Position from front = 30 − 9 + 1", options: ["19", "20", "21", "22"], correct: 2, explanation: "Dev's position from the front is 30−9+1=22. So 22−1=21 runners finished before him.", takeaway: "Find the position from the other end first, then subtract 1 to count how many came before.", skill: "Ranking" },
+          { prompt: "Normally, facing North, East is on your right. If South-East is on your right instead, which direction are you now facing?", visual: "Right hand shifted from East to South-East", options: ["North-East", "North-West", "South-East", "South-West"], correct: 0, explanation: "Your right side is always 90° clockwise from the direction you face. If it has shifted from East to South-East (a 45° clockwise shift), your facing direction has also shifted 45° clockwise from North, to North-East.", takeaway: "Whatever rotation happens to your right side also happens to your facing direction.", skill: "Direction Sense" },
+        ],
+      },
+      {
+        id: "ir2",
+        title: "Mirror, Water & Series",
+        difficulty: "International",
+        skill: "Mirror/Water Images & Series",
+        questions: [
+          { prompt: "What is the mirror image of the clock time 4:15?", visual: "Mirror time = 12:00 − given time", options: ["7:30", "7:45", "7:15", "8:15"], correct: 1, explanation: "A clock's mirror image time is found by subtracting the given time from 12:00: 12:00 − 4:15 = 7:45.", takeaway: "For clock mirror images, always subtract the time shown from 12:00.", skill: "Mirror Images" },
+          { prompt: "Which of these letters looks the same in its water image (reflected upside-down, as in still water)?", visual: "F   D   G   N", options: ["F", "D", "G", "N"], correct: 1, explanation: "D has a horizontal line of symmetry, so flipping it top-to-bottom leaves it looking the same. F, G, and N do not.", takeaway: "A water image flips a shape top-to-bottom — look for a horizontal line of symmetry.", skill: "Water Images" },
+          { prompt: "Find the missing number: 2, 6, 12, 20, 30, ?", visual: "Gaps: +4, +6, +8, +10, ...", options: ["40", "42", "44", "48"], correct: 1, explanation: "Each number is n×(n+1): 1×2=2, 2×3=6, 3×4=12, 4×5=20, 5×6=30, so the next is 6×7=42.", takeaway: "When gaps themselves grow by a steady amount, try writing each term as a product of two close numbers.", skill: "Number Series" },
+          { prompt: "In a code, each letter is written as its position in the alphabet, so MANGO is written as 13-1-14-7-15. How is 'APPLE' written in this code?", visual: "A=1, P=16, P=16, L=12, E=5", options: ["1-16-16-12-5", "1-15-15-12-5", "1-16-16-11-5", "2-16-16-12-5"], correct: 0, explanation: "A=1, P=16, P=16, L=12, E=5, giving the code 1-16-16-12-5.", takeaway: "Once you know a code just numbers the alphabet, apply it letter by letter.", skill: "Coding-Decoding" },
+          { prompt: "In a survey of 50 students, 30 like Mango and 12 like both Mango and Apple. How many students like only Mango (and not Apple)?", visual: "Only Mango = 30 − 12", options: ["12", "18", "20", "25"], correct: 1, explanation: "Students who like only Mango are those who like Mango but are not in the \"both\" group: 30 − 12 = 18.", takeaway: "\"Only one group\" means the total in that group minus whoever is counted in both.", skill: "Venn Diagrams" },
+          { prompt: "Find the missing term: Z, X, V, T, ?", visual: "Each letter skips one letter backwards", options: ["R", "S", "Q", "P"], correct: 0, explanation: "Each letter moves back by 2 positions: Z(26)→X(24)→V(22)→T(20)→R(18).", takeaway: "If a series skips a letter each time, check whether it's really moving by 2 positions.", skill: "Letter Series" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "mathzoneAdvanced",
+    name: "Mathzone Advanced",
+    emoji: "🧮",
+    color: "#00B4D8",
+    category: "Mathematical Reasoning (Advanced)",
+    blurb: "Fractions, decimals, HCF-LCM, geometry & mensuration at international level",
+    thinksheets: [
+      {
+        id: "im1",
+        title: "Fractions, Decimals & LCM-HCF",
+        difficulty: "International",
+        skill: "Fractions, Decimals & Number Theory",
+        questions: [
+          { prompt: "Which of these fractions is the largest?", visual: "3/4,  5/8,  7/12,  2/3", options: ["3/4", "5/8", "7/12", "2/3"], correct: 0, explanation: "As decimals: 3/4=0.75, 5/8=0.625, 7/12≈0.583, 2/3≈0.667. 0.75 is the largest.", takeaway: "Converting fractions to decimals makes them easy to compare directly.", skill: "Comparing Fractions" },
+          { prompt: "What is 1/3 + 1/4?", visual: "1/3 + 1/4 = ?", options: ["2/7", "1/2", "7/12", "5/12"], correct: 2, explanation: "Using a common denominator of 12: 1/3=4/12 and 1/4=3/12, so 4/12+3/12=7/12.", takeaway: "Find a common denominator before adding fractions with different bottoms.", skill: "Adding Fractions" },
+          { prompt: "What is 3.75 − 1.6?", visual: "3.75 − 1.60 = ?", options: ["1.95", "2.05", "2.15", "2.25"], correct: 2, explanation: "Lining up the decimal points: 3.75 − 1.60 = 2.15.", takeaway: "Line up the decimal points before subtracting, adding zeros if needed.", skill: "Decimal Subtraction" },
+          { prompt: "What is the HCF (Highest Common Factor) of 24 and 36?", visual: "24 = 2²×2×3,  36 = 2²×3×3", options: ["6", "8", "12", "18"], correct: 2, explanation: "The factors common to both 24 and 36 multiply to 12 — the largest number that divides both exactly.", takeaway: "The HCF is the biggest number that divides two numbers with no remainder.", skill: "HCF" },
+          { prompt: "What is the LCM (Lowest Common Multiple) of 6 and 8?", visual: "Multiples of 6: 6,12,18,24...  Multiples of 8: 8,16,24...", options: ["12", "24", "36", "48"], correct: 1, explanation: "24 is the smallest number that appears in both the multiples of 6 and the multiples of 8.", takeaway: "The LCM is the smallest number that both given numbers divide into exactly.", skill: "LCM" },
+          { prompt: "Meera ate 2/5 of a pizza, and her brother ate 1/5. What fraction of the pizza is left?", visual: "1 − (2/5 + 1/5) = ?", options: ["1/5", "2/5", "3/5", "4/5"], correct: 1, explanation: "Together they ate 2/5+1/5=3/5. The fraction left is 1−3/5=2/5.", takeaway: "Add up the fractions eaten first, then subtract from the whole (1).", skill: "Fraction Word Problems" },
+        ],
+      },
+      {
+        id: "im2",
+        title: "Geometry & Mensuration",
+        difficulty: "International",
+        skill: "Geometry & Mensuration",
+        questions: [
+          { prompt: "Find the perimeter of a rectangle with length 9 cm and breadth 5 cm.", visual: "P = 2 × (9 + 5)", options: ["24 cm", "26 cm", "28 cm", "30 cm"], correct: 2, explanation: "Perimeter = 2 × (length + breadth) = 2 × 14 = 28 cm.", takeaway: "A rectangle's perimeter is always twice the sum of its length and breadth.", skill: "Perimeter" },
+          { prompt: "The side of a square is 7 cm. What is its area?", visual: "Area = 7 × 7", options: ["14 cm²", "28 cm²", "42 cm²", "49 cm²"], correct: 3, explanation: "Area of a square = side × side = 7 × 7 = 49 cm².", takeaway: "A square's area is its side length multiplied by itself.", skill: "Area" },
+          { prompt: "Two angles of a triangle measure 55° and 65°. What is the measure of the third angle?", visual: "180° − (55° + 65°)", options: ["50°", "55°", "60°", "65°"], correct: 2, explanation: "The angles of a triangle always add to 180°: 180 − (55+65) = 180 − 120 = 60°.", takeaway: "The three angles of any triangle always add up to 180°.", skill: "Angles of a Triangle" },
+          { prompt: "A rectangular garden is 12 m long and 8 m wide. A square flower bed of side 4 m is marked inside it. What is the remaining area of the garden?", visual: "(12×8) − (4×4) = ?", options: ["70 m²", "76 m²", "80 m²", "84 m²"], correct: 2, explanation: "The garden's area is 12×8=96 m². The flower bed's area is 4×4=16 m². Remaining area: 96−16=80 m².", takeaway: "Find the total area and the removed area separately, then subtract.", skill: "Composite Area" },
+          { prompt: "A square park has a perimeter of 48 m. What is the length of one side?", visual: "48 ÷ 4 = ?", options: ["10 m", "12 m", "14 m", "16 m"], correct: 1, explanation: "A square has 4 equal sides, so one side = perimeter ÷ 4 = 48 ÷ 4 = 12 m.", takeaway: "To find a square's side from its perimeter, divide by 4.", skill: "Perimeter" },
+          { prompt: "How many faces does a triangular prism have?", visual: "🔺 (2 triangular ends + 3 rectangular sides)", options: ["4", "5", "6", "8"], correct: 1, explanation: "A triangular prism has 2 triangular faces and 3 rectangular faces, for a total of 5 faces.", takeaway: "Count flat faces by type — the two matching ends, then the sides connecting them.", skill: "3D Shapes" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "everydayChampions",
+    name: "Everyday Champions",
+    emoji: "🛒",
+    color: "#FFA62B",
+    category: "Everyday Mathematics",
+    blurb: "Profit-loss, discounts, data handling, time & speed",
+    thinksheets: [
+      {
+        id: "ie1",
+        title: "Money, Profit & Loss",
+        difficulty: "International",
+        skill: "Profit, Loss & Unitary Method",
+        questions: [
+          { prompt: "A shopkeeper buys a toy for ₹120 and sells it for ₹150. What is his profit?", visual: "150 − 120 = ?", options: ["₹20", "₹25", "₹30", "₹35"], correct: 2, explanation: "Profit = Selling Price − Cost Price = 150 − 120 = ₹30.", takeaway: "Profit is simply what's left after subtracting the cost price from the selling price.", skill: "Profit" },
+          { prompt: "A book bought for ₹200 is sold for ₹170. What is the loss?", visual: "200 − 170 = ?", options: ["₹20", "₹25", "₹30", "₹40"], correct: 2, explanation: "Loss = Cost Price − Selling Price = 200 − 170 = ₹30.", takeaway: "A loss happens when the selling price is less than the cost price.", skill: "Loss" },
+          { prompt: "A shirt marked at ₹800 is sold at a discount of 25%. What is the sale price?", visual: "Discount = 25% of 800", options: ["₹600", "₹650", "₹700", "₹750"], correct: 0, explanation: "25% of 800 = 200. Sale price = 800 − 200 = ₹600.", takeaway: "Find the discount amount first, then subtract it from the marked price.", skill: "Discount" },
+          { prompt: "If 5 notebooks cost ₹150, how much do 8 notebooks cost?", visual: "150 ÷ 5 = 30, then 30 × 8", options: ["₹210", "₹220", "₹240", "₹260"], correct: 2, explanation: "Cost of 1 notebook = 150÷5=₹30. Cost of 8 notebooks = 30×8=₹240.", takeaway: "Find the cost of one item first (unitary method), then multiply by how many you need.", skill: "Unitary Method" },
+          { prompt: "A pen bought for ₹40 is sold for ₹50. What is the profit percentage?", visual: "Profit% = (Profit ÷ Cost Price) × 100", options: ["15%", "20%", "25%", "30%"], correct: 2, explanation: "Profit = 50−40=₹10. Profit% = (10÷40)×100 = 25%.", takeaway: "Profit percentage is always worked out based on the cost price, not the selling price.", skill: "Profit Percentage" },
+          { prompt: "Aarav has ₹500. He buys a book for ₹180 and a pencil box for ₹95. How much money does he have left?", visual: "500 − 180 − 95 = ?", options: ["₹205", "₹215", "₹225", "₹235"], correct: 2, explanation: "500 − 180 = 320, then 320 − 95 = ₹225.", takeaway: "Subtract each expense one at a time from the starting amount.", skill: "Money Word Problems" },
+        ],
+      },
+      {
+        id: "ie2",
+        title: "Data Handling & Time",
+        difficulty: "International",
+        skill: "Data Handling, Time & Speed",
+        questions: [
+          { prompt: "A fruit stall sold: Apples–24, Bananas–18, Mangoes–30, Oranges–12. Which fruit sold the most?", visual: "Apples 24 · Bananas 18 · Mangoes 30 · Oranges 12", options: ["Apples", "Bananas", "Mangoes", "Oranges"], correct: 2, explanation: "Comparing the four totals, 30 (Mangoes) is the highest.", takeaway: "Line up every value in a data table before deciding which is the greatest.", skill: "Reading Data" },
+          { prompt: "Find the average of 12, 18, 24, and 30.", visual: "(12+18+24+30) ÷ 4", options: ["20", "21", "22", "24"], correct: 1, explanation: "Sum = 12+18+24+30 = 84. Average = 84÷4 = 21.", takeaway: "Average = total of all values ÷ how many values there are.", skill: "Average" },
+          { prompt: "If 1st January of a year is a Monday, what day of the week is 15th January?", visual: "15 − 1 = 14 days later", options: ["Sunday", "Monday", "Tuesday", "Wednesday"], correct: 1, explanation: "14 days later is exactly 2 full weeks (14÷7=2), so the day of the week repeats: Monday.", takeaway: "A gap of exactly 7, 14, 21... days always lands back on the same day of the week.", skill: "Calendar" },
+          { prompt: "A train leaves the station at 11:40 am and reaches its destination at 2:10 pm. How long is the journey?", visual: "11:40 am → 2:10 pm", options: ["2h 10m", "2h 20m", "2h 30m", "2h 40m"], correct: 2, explanation: "11:40 to 12:40 is 1 hour, and 12:40 to 2:10 is another 1 hour 30 minutes: 1h + 1h30m = 2h30m.", takeaway: "Break a time gap into easy chunks — up to the next hour, then the rest.", skill: "Time Duration" },
+          { prompt: "A car travels 180 km in 3 hours. What is its average speed?", visual: "Speed = Distance ÷ Time", options: ["50 km/h", "60 km/h", "70 km/h", "80 km/h"], correct: 1, explanation: "Speed = Distance ÷ Time = 180 ÷ 3 = 60 km/h.", takeaway: "Speed tells you distance covered for every hour, found by dividing distance by time.", skill: "Speed" },
+          { prompt: "In a class, the ratio of boys to girls is 3:2. If there are 12 boys, how many girls are there?", visual: "12 ÷ 3 = 4, then 4 × 2", options: ["6", "8", "10", "12"], correct: 1, explanation: "Each 'part' of the ratio is 12÷3=4. Girls = 2 parts = 2×4=8.", takeaway: "Find the value of one ratio part first, then multiply it by the other number in the ratio.", skill: "Ratio" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "achieversPeak",
+    name: "Achievers Peak",
+    emoji: "⛰️",
+    color: "#E63946",
+    category: "Achievers Section (HOTS)",
+    blurb: "The toughest Higher-Order Thinking problems — just like the real Achievers Section",
+    thinksheets: [
+      {
+        id: "ia1",
+        title: "Achievers Challenge I",
+        difficulty: "Achiever (HOTS)",
+        skill: "Higher-Order Thinking",
+        questions: [
+          { prompt: "A tank is 3/5 full of water. After 24 litres are added, it becomes completely full. What is the capacity of the tank?", visual: "Remaining 2/5 of the tank = 24 litres", options: ["50 L", "54 L", "60 L", "64 L"], correct: 2, explanation: "The empty part is 1−3/5=2/5 of the tank, and this equals 24 L. So the full tank is 24 ÷ (2/5) = 24×5/2 = 60 L.", takeaway: "Figure out what fraction of the whole your known amount represents, then scale up.", skill: "Fractions (HOTS)" },
+          { prompt: "Find the missing number: 3, 4, 7, 11, 18, ?", visual: "Each number = sum of the two before it", options: ["26", "27", "29", "31"], correct: 2, explanation: "This is a Fibonacci-style pattern: 4+7=11, 7+11=18, so the next is 11+18=29.", takeaway: "If a series doesn't follow a simple add/multiply rule, check if each term is built from the two before it.", skill: "Number Series (HOTS)" },
+          { prompt: "5 years ago, a father was 3 times as old as his son. After 5 more years (from now), the father will be twice as old as his son will be then. What is the father's present age?", visual: "Let son's age 5 yrs ago = x; father's = 3x", options: ["30", "35", "40", "45"], correct: 1, explanation: "5 yrs ago: son=x, father=3x. Now: son=x+5, father=3x+5. In 5 more years: son=x+10, father=3x+10. Since father=2×son then: 3x+10=2(x+10) gives x=10. Father's age now = 3(10)+5=35.", takeaway: "Set up one variable for the earliest point in time, then write every other age in terms of it.", skill: "Age Problems (HOTS)" },
+          { prompt: "How many diagonals does a hexagon (6-sided figure) have?", visual: "Diagonals = n(n−3)/2, n=6", options: ["6", "8", "9", "12"], correct: 2, explanation: "Using the formula n(n−3)/2 with n=6: 6×3/2=9 diagonals.", takeaway: "The diagonal formula n(n−3)/2 works for any polygon with n sides.", skill: "Geometry (HOTS)" },
+          { prompt: "Among five friends: Esha is shorter than Dinesh. Dinesh is shorter than Bimal. Bimal is shorter than Aisha. Aisha is shorter than Chetan. Who is the tallest?", visual: "Esha < Dinesh < Bimal < Aisha < Chetan", options: ["Aisha", "Bimal", "Chetan", "Dinesh"], correct: 2, explanation: "Lining up every clue gives the order Esha < Dinesh < Bimal < Aisha < Chetan, so Chetan is the tallest.", takeaway: "Chain every 'shorter/taller than' clue into a single ordered line before answering.", skill: "Logical Ordering (HOTS)" },
+        ],
+      },
+      {
+        id: "ia2",
+        title: "Achievers Challenge II",
+        difficulty: "Achiever (HOTS)",
+        skill: "Higher-Order Thinking",
+        questions: [
+          { prompt: "If 4 workers can build a wall in 12 days, how many days will 6 workers take to build the same wall, working at the same rate?", visual: "Total work = 4 × 12 worker-days", options: ["6 days", "8 days", "9 days", "10 days"], correct: 1, explanation: "Total work = 4×12=48 worker-days. With 6 workers: 48÷6=8 days.", takeaway: "Find the total 'worker-days' of work first — it stays the same no matter how many workers you use.", skill: "Work & Time (HOTS)" },
+          { prompt: "In a basket, the ratio of red to green apples is 5:3. If there are 15 red apples, what is the total number of apples in the basket?", visual: "15 ÷ 5 = 3, so green = 3×3, total = 5 parts + 3 parts", options: ["21", "24", "27", "30"], correct: 1, explanation: "Each ratio part = 15÷5=3. Green apples = 3×3=9. Total apples = 15+9=24.", takeaway: "Work out the value of one part, then use it to find both the missing quantity and the total.", skill: "Ratio (HOTS)" },
+          { prompt: "What is the smallest number greater than 20 that is divisible by both 4 and 6?", visual: "LCM(4,6)=12, smallest multiple of 12 above 20", options: ["22", "24", "26", "28"], correct: 1, explanation: "A number divisible by both 4 and 6 must be a multiple of their LCM, which is 12. The smallest multiple of 12 greater than 20 is 24.", takeaway: "\"Divisible by both\" numbers are always multiples of the LCM of those numbers.", skill: "Number Theory (HOTS)" },
+          { prompt: "A square sheet of paper is folded in half, then folded in half again. A small triangle is then cut from the folded corner (away from any fold line). When unfolded, how many holes will there be?", visual: "Folded twice = 4 layers", options: ["1", "2", "4", "8"], correct: 2, explanation: "Folding in half twice creates 4 layers of paper. Cutting through all 4 layers at once (away from the folds) leaves 4 separate holes when unfolded.", takeaway: "Each fold doubles the number of paper layers a single cut passes through.", skill: "Spatial Reasoning (HOTS)" },
+          { prompt: "A shopkeeper marks up the cost price of an item by 50%, then gives a 20% discount on the marked price. If the cost price is ₹200, what is the final selling price?", visual: "MP = 200×1.5, SP = MP − 20% of MP", options: ["₹220", "₹230", "₹240", "₹250"], correct: 2, explanation: "Marked price = 200×1.5=₹300. Discount = 20% of 300=₹60. Selling price = 300−60=₹240.", takeaway: "Apply a markup and a discount one step at a time — never combine the percentages directly.", skill: "Profit & Loss (HOTS)" },
+        ],
+      },
+    ],
+  },
+];
+
+const INTERNATIONAL_MOCK = {
+  id: "intlMockJan",
+  title: "International Round Mock Test",
+  difficulty: "International Final",
+  questions: [
+    { prompt: "Facing East, Meera turns 90° anticlockwise. Which direction is she facing now?", visual: "East → 90° anticlockwise → ?", options: ["North", "South", "East", "West"], correct: 0, explanation: "Turning 90° anticlockwise from East lands on North.", takeaway: "Anticlockwise turns move the opposite way around the compass from clockwise ones.", skill: "Direction Sense" },
+    { prompt: "Pointing to a man, Sonia said, 'He is the son of my mother's only brother.' How is the man related to Sonia?", visual: null, options: ["Cousin", "Brother", "Nephew", "Uncle"], correct: 0, explanation: "Sonia's mother's only brother is Sonia's uncle. The uncle's son is Sonia's cousin.", takeaway: "Work outward from the speaker, one family relationship at a time.", skill: "Blood Relations" },
+    { prompt: "Find the missing letter: B, D, G, K, ?", visual: "Gaps in alphabet position: +2, +3, +4, ...", options: ["N", "O", "P", "Q"], correct: 2, explanation: "Positions: B(2), D(4), G(7), K(11) — gaps of 2, 3, 4. The next gap is 5: 11+5=16, which is P.", takeaway: "Convert letters to their alphabet position to spot a numeric pattern underneath.", skill: "Letter Series" },
+    { prompt: "In a code, each letter is written as its position in the alphabet, so RAIN is written as 18-1-9-14. How is 'SUN' written in this code?", visual: "S=19, U=21, N=14", options: ["19-21-14", "19-20-14", "18-21-14", "19-21-13"], correct: 0, explanation: "S=19, U=21, N=14, giving the code 19-21-14.", takeaway: "Apply the same alphabet-position rule to every letter of the new word.", skill: "Coding-Decoding" },
+    { prompt: "What is 2/5 of 45?", visual: "45 ÷ 5 × 2", options: ["15", "18", "20", "22"], correct: 1, explanation: "45÷5=9, and 9×2=18.", takeaway: "To find a fraction of a number, divide by the bottom number, then multiply by the top.", skill: "Fractions" },
+    { prompt: "Find the LCM of 9 and 12.", visual: "Multiples of 9: 9,18,27,36...  Multiples of 12: 12,24,36...", options: ["24", "30", "36", "48"], correct: 2, explanation: "36 is the smallest number that appears in the multiples of both 9 and 12.", takeaway: "List out multiples of both numbers until the first one matches.", skill: "LCM" },
+    { prompt: "The perimeter of a square is 36 cm. Find its area.", visual: "Side = 36÷4, Area = side²", options: ["72 cm²", "81 cm²", "90 cm²", "99 cm²"], correct: 1, explanation: "Side = 36÷4=9 cm. Area = 9×9=81 cm².", takeaway: "Find the side length from the perimeter first, then square it for the area.", skill: "Perimeter & Area" },
+    { prompt: "What is 7.2 + 3.85?", visual: "7.20 + 3.85", options: ["10.95", "11.05", "11.15", "11.25"], correct: 1, explanation: "Lining up decimal points: 7.20 + 3.85 = 11.05.", takeaway: "Add a trailing zero so both decimals have the same number of digits before adding.", skill: "Decimal Addition" },
+    { prompt: "A shopkeeper buys pens at ₹8 each and sells them at ₹10 each. What is his profit on 15 pens?", visual: "(10 − 8) × 15", options: ["₹20", "₹25", "₹30", "₹35"], correct: 2, explanation: "Profit per pen = 10−8=₹2. For 15 pens: 2×15=₹30.", takeaway: "Find the profit on one item first, then multiply by the total number sold.", skill: "Profit & Loss" },
+    { prompt: "A bus travels 240 km in 4 hours. What is its average speed?", visual: "240 ÷ 4", options: ["50 km/h", "55 km/h", "60 km/h", "65 km/h"], correct: 2, explanation: "Speed = Distance ÷ Time = 240÷4=60 km/h.", takeaway: "Average speed is total distance divided by total time taken.", skill: "Speed" },
+    { prompt: "Find the average of 15, 20, 25, 30, and 35.", visual: "(15+20+25+30+35) ÷ 5", options: ["20", "22", "25", "28"], correct: 2, explanation: "Sum = 125. Average = 125÷5=25.", takeaway: "Average = sum of all values ÷ number of values.", skill: "Average" },
+    { prompt: "If 20th June is a Thursday, what day is 27th June?", visual: "27 − 20 = 7 days later", options: ["Wednesday", "Thursday", "Friday", "Saturday"], correct: 1, explanation: "7 days later is exactly one week, so the day of the week repeats: Thursday.", takeaway: "A gap of exactly 7 days always lands on the same day of the week.", skill: "Calendar" },
+    { prompt: "Rahul is 3 years older than Simran. 4 years ago, Rahul was twice as old as Simran. Find Rahul's present age.", visual: "Son's age now = s, Rahul's = s+3", options: ["8", "9", "10", "11"], correct: 2, explanation: "Let Simran's age now = s, so Rahul's = s+3. 4 years ago: (s+3−4)=2(s−4), so s−1=2s−8, giving s=7. Rahul's age now = 7+3=10.", takeaway: "Write both people's ages in terms of one variable before applying the 'years ago' condition.", skill: "Age Problems (HOTS)" },
+    { prompt: "A number leaves remainder 4 when divided by 7, and remainder 6 when divided by 9. What is the smallest such number?", visual: "n ≡ 4 (mod 7),  n ≡ 6 (mod 9)", options: ["51", "60", "69", "78"], correct: 1, explanation: "Checking numbers that leave remainder 6 when divided by 9 (6,15,24,...,60,...) against the rule for 7, 60 is the first that also leaves remainder 4 when divided by 7 (60=7×8+4).", takeaway: "When a number must satisfy two remainder rules, test the multiples of one rule against the other.", skill: "Number Theory (HOTS)" },
+    { prompt: "A rectangular garden 15 m long and 10 m wide has a 1 m wide path built just inside its boundary, all the way around. What is the area of the path?", visual: "Outer area − inner area (13×8)", options: ["40 m²", "44 m²", "46 m²", "50 m²"], correct: 2, explanation: "Outer area = 15×10=150 m². Removing 1 m from every side leaves an inner rectangle of 13×8=104 m². Path area = 150−104=46 m².", takeaway: "A path inside a border is the outer area minus the smaller inner area left after the border is removed.", skill: "Composite Area (HOTS)" },
+    { prompt: "In a code language, CHAIR is written as 3-8-1-9-18 (each letter's alphabet position). What is the code for 'TABLE'?", visual: "T=20, A=1, B=2, L=12, E=5", options: ["20-1-2-12-5", "20-1-2-11-5", "19-1-2-12-5", "20-2-1-12-5"], correct: 0, explanation: "T=20, A=1, B=2, L=12, E=5, giving the code 20-1-2-12-5.", takeaway: "Confirm the code's rule with the example given, then apply it letter by letter to the new word.", skill: "Coding-Decoding (HOTS)" },
+  ],
+};
+
+// Original International-round style practice sets — not reproductions of any official test.
+const INTERNATIONAL_PAPERS = [
+  {
+    id: "ip1", title: "International Practice Set 1", difficulty: "International",
+    questions: [
+      { prompt: "Komal is facing South. She turns 90° clockwise twice. Which direction is she facing now?", visual: "South → 90°CW → 90°CW → ?", options: ["North", "South", "East", "West"], correct: 0, explanation: "90° clockwise from South is West. Another 90° clockwise from West is North.", takeaway: "Track each 90° turn one at a time around the compass.", skill: "Direction Sense" },
+      { prompt: "Find the missing number in the series: 5, 11, 23, 47, ?", visual: "Each number ×2, then +1", options: ["90", "93", "95", "97"], correct: 2, explanation: "Each term is double the one before plus 1: 5×2+1=11, 11×2+1=23, 23×2+1=47, so 47×2+1=95.", takeaway: "When a series grows very fast, check whether it's being doubled and then adjusted.", skill: "Number Series" },
+      { prompt: "What is 3/8 + 1/4?", visual: "3/8 + 2/8", options: ["5/8", "1/2", "3/4", "7/8"], correct: 0, explanation: "1/4=2/8, so 3/8+2/8=5/8.", takeaway: "Convert to a common denominator before adding fractions.", skill: "Fractions" },
+      { prompt: "Find the HCF of 18 and 24.", visual: "18 = 2×3×3,  24 = 2³×3", options: ["4", "6", "8", "9"], correct: 1, explanation: "The largest number dividing both 18 and 24 exactly is 6.", takeaway: "List the factors of both numbers and pick the greatest one they share.", skill: "HCF" },
+      { prompt: "A toy priced at ₹450 is sold at a 10% discount. What is the sale price?", visual: "450 − 10% of 450", options: ["₹400", "₹405", "₹410", "₹415"], correct: 1, explanation: "10% of 450=45. Sale price = 450−45=₹405.", takeaway: "Find the discount amount first, then subtract it from the marked price.", skill: "Discount" },
+      { prompt: "Find the average of 8, 12, 16, and 20.", visual: "(8+12+16+20) ÷ 4", options: ["12", "14", "16", "18"], correct: 1, explanation: "Sum=56. Average=56÷4=14.", takeaway: "Average = total of all values ÷ how many values there are.", skill: "Average" },
+      { prompt: "The sum of three consecutive even numbers is 90. What is the largest number?", visual: "x + (x+2) + (x+4) = 90", options: ["28", "30", "32", "34"], correct: 2, explanation: "3x+6=90, so x=28. The numbers are 28, 30, 32 — the largest is 32.", takeaway: "Represent consecutive even numbers as x, x+2, x+4 and solve for x.", skill: "Number Theory (HOTS)" },
+      { prompt: "A clock shows 2:30. What is the angle between the hour and minute hands?", visual: "Hour hand at 75°, minute hand at 180°", options: ["75°", "90°", "105°", "120°"], correct: 2, explanation: "At 2:30, the hour hand is at 2×30+15=75° and the minute hand is at 180°. The angle between them is 180−75=105°.", takeaway: "The hour hand moves halfway to the next number by the half-hour mark — account for that extra 15°.", skill: "Clock Angles (HOTS)" },
+    ],
+  },
+  {
+    id: "ip2", title: "International Practice Set 2", difficulty: "International",
+    questions: [
+      { prompt: "In a code, 'LAMP' is written as 'ODPS' (each letter shifted forward by 3). How is 'DESK' written in the same code?", visual: "D→G, E→H, S→V, K→N", options: ["GHVN", "GHUM", "FGVN", "GIVN"], correct: 0, explanation: "Shifting each letter forward by 3: D→G, E→H, S→V, K→N, giving GHVN.", takeaway: "Confirm the shift amount with the given example, then apply it to every letter.", skill: "Coding-Decoding" },
+      { prompt: "Among four friends, Nisha is older than Kabir but younger than Om. Om is younger than Priya. Who is the oldest?", visual: "Kabir < Nisha < Om < Priya", options: ["Nisha", "Kabir", "Om", "Priya"], correct: 3, explanation: "Chaining the clues gives the order Kabir < Nisha < Om < Priya, so Priya is the oldest.", takeaway: "Line up every age clue into one ordered chain before answering.", skill: "Logical Ordering" },
+      { prompt: "What is 15% of 220?", visual: "220 × 15 ÷ 100", options: ["30", "33", "36", "38"], correct: 1, explanation: "10% of 220=22, and 5% of 220=11. 15%=22+11=33.", takeaway: "Break a percentage into easy parts like 10% and 5% to calculate quickly.", skill: "Percentages" },
+      { prompt: "A triangle has angles in the ratio 2:3:4. Find its largest angle.", visual: "2+3+4=9 parts = 180°", options: ["60°", "70°", "80°", "90°"], correct: 2, explanation: "Each part = 180÷9=20°. The largest angle (4 parts) = 4×20=80°.", takeaway: "Divide the angle sum by the total number of ratio parts to find the value of one part.", skill: "Ratio & Geometry" },
+      { prompt: "If the cost of 6 pencils is ₹54, what is the cost of 10 pencils?", visual: "54 ÷ 6 = 9, then 9 × 10", options: ["₹80", "₹85", "₹90", "₹95"], correct: 2, explanation: "Cost of 1 pencil = 54÷6=₹9. Cost of 10 pencils = 9×10=₹90.", takeaway: "Find the unit cost first, then scale it up to the quantity you need.", skill: "Unitary Method" },
+      { prompt: "A train starts at 9:45 am and reaches its destination at 1:15 pm the same day. How long did the journey take?", visual: "9:45 am → 1:15 pm", options: ["3h", "3h 15m", "3h 30m", "3h 45m"], correct: 2, explanation: "9:45 to 12:45 is 3 hours, and 12:45 to 1:15 is another 30 minutes: 3h + 30m = 3h30m.", takeaway: "Split the journey time at the easiest hour mark, then add the leftover minutes.", skill: "Time Duration" },
+      { prompt: "The sum of the ages of a mother and her daughter is 50 years. 4 years ago, the mother was 6 times as old as the daughter. Find the daughter's present age.", visual: "mother + daughter = 50; mother−4 = 6×(daughter−4)", options: ["8", "9", "10", "11"], correct: 2, explanation: "Let daughter=d, mother=50−d. 4 years ago: (50−d−4)=6(d−4), so 46−d=6d−24, giving d=10.", takeaway: "Use the age sum to write one person's age in terms of the other, then apply the 'years ago' clue.", skill: "Age Problems (HOTS)" },
+      { prompt: "Find the next number: 1, 4, 10, 22, 46, ?", visual: "Each number ×2, then +2", options: ["88", "90", "92", "94"], correct: 3, explanation: "Each term is double the one before plus 2: 1×2+2=4, 4×2+2=10, 10×2+2=22, 22×2+2=46, so 46×2+2=94.", takeaway: "Test both doubling and a small adjustment when a series grows quickly.", skill: "Number Series (HOTS)" },
+    ],
+  },
+  {
+    id: "ip3", title: "International Practice Set 3", difficulty: "International",
+    questions: [
+      { prompt: "Starting from her house, Ananya walks 7 km towards North, then turns right and walks 4 km. Which direction is she facing now?", visual: "North, then turn right (clockwise)", options: ["North", "South", "East", "West"], correct: 2, explanation: "Turning right while facing North means turning clockwise, which points towards East.", takeaway: "Turning 'right' is always a clockwise turn from whichever way you're currently facing.", skill: "Direction Sense" },
+      { prompt: "In a row of 24 trees, a mango tree is 9th from the left end. What is its position from the right end?", visual: "24 − 9 + 1 = ?", options: ["14", "15", "16", "17"], correct: 2, explanation: "Position from the right = total − position from left + 1 = 24−9+1=16.", takeaway: "Add 1 when converting a position from one end of a row to the other.", skill: "Ranking" },
+      { prompt: "Simplify: 2/3 × 3/5", visual: "(2×3) / (3×5)", options: ["2/5", "3/5", "1/2", "3/8"], correct: 0, explanation: "2/3 × 3/5 = 6/15, which simplifies to 2/5.", takeaway: "Multiply fractions straight across, then simplify the result.", skill: "Multiplying Fractions" },
+      { prompt: "Find the LCM of 10 and 15.", visual: "Multiples of 10: 10,20,30...  Multiples of 15: 15,30...", options: ["20", "25", "30", "45"], correct: 2, explanation: "30 is the smallest number that appears in the multiples of both 10 and 15.", takeaway: "List multiples of both numbers until you find the first match.", skill: "LCM" },
+      { prompt: "A fruit seller bought 40 kg of apples at ₹60 per kg and sold all of them at ₹75 per kg. What was his total profit?", visual: "(75−60) × 40", options: ["₹500", "₹550", "₹600", "₹650"], correct: 2, explanation: "Profit per kg = 75−60=₹15. Total profit = 15×40=₹600.", takeaway: "Find the profit per unit first, then multiply by the total quantity.", skill: "Profit & Loss" },
+      { prompt: "The ratio of boys to girls in a school is 5:4. If there are 180 students in total, how many girls are there?", visual: "180 ÷ 9 = 20, then 20 × 4", options: ["72", "80", "88", "96"], correct: 1, explanation: "Total parts = 5+4=9. Each part = 180÷9=20. Girls = 4×20=80.", takeaway: "Add the ratio parts to find the total number of parts, then find the value of one part.", skill: "Ratio" },
+      { prompt: "A tank can be filled by pipe A in 6 hours and by pipe B in 12 hours. If both pipes are opened together, how long will they take to fill the tank?", visual: "1/6 + 1/12 = ?", options: ["3 hours", "4 hours", "5 hours", "6 hours"], correct: 1, explanation: "In 1 hour, A fills 1/6 and B fills 1/12 of the tank: 1/6+1/12=2/12+1/12=3/12=1/4. So together they take 4 hours.", takeaway: "Add the fraction of the tank each pipe fills in one hour, then flip the result to get the total time.", skill: "Work & Time (HOTS)" },
+      { prompt: "The digits of a two-digit number differ by 4, and the tens digit is greater than the ones digit. When the digits are interchanged, the new number added to the original gives a sum of 66. What is the original number?", visual: "11 × (tens+ones) = 66, tens−ones=4", options: ["51", "62", "73", "84"], correct: 0, explanation: "A number plus its digit-swap always equals 11×(sum of digits), so the digits add to 66÷11=6. With tens−ones=4 and tens+ones=6, the digits are 5 and 1, and since the tens digit is greater, the number is 51.", takeaway: "Swapping a two-digit number's digits and adding gives 11 times the digit sum — a handy shortcut.", skill: "Number Theory (HOTS)" },
+    ],
+  },
+];
+
+const DIFFICULTY_RANK = { "Easy": 1, "Easy+": 2, "Medium": 3, "Medium+": 4, "Challenging": 5, "Olympiad Challenge": 6, "International": 7, "International Final": 8, "Achiever (HOTS)": 9 };
 
 /* ============================== HELPERS ============================== */
 
@@ -367,6 +593,16 @@ function flattenThinksheets() {
 }
 const ALL_THINKSHEETS = flattenThinksheets();
 const TOTAL_THINKSHEETS = ALL_THINKSHEETS.length;
+
+function flattenIntlZones() {
+  const list = [];
+  INTERNATIONAL_ZONES.forEach((z, zi) => {
+    z.thinksheets.forEach((ts) => list.push({ zoneIdx: zi, ts }));
+  });
+  return list;
+}
+const ALL_INTL_THINKSHEETS = flattenIntlZones();
+const TOTAL_INTL_THINKSHEETS = ALL_INTL_THINKSHEETS.length;
 
 function starsForAccuracy(pct) {
   if (pct >= 90) return 3;
@@ -433,6 +669,12 @@ function initialProfile() {
     worksheetsDone: {}, // worksheet path -> true
     bestStreak: 0,
     badges: [],
+    international: {
+      zones: {}, // tsId -> { accuracy, stars, correct, total, category, difficulty }
+      papers: {}, // paperId -> { accuracy, stars, correct, total }
+      mockDone: false,
+      mockScore: null,
+    },
   };
 }
 
@@ -465,11 +707,20 @@ function resolveResume(resume) {
     ? OLYMPIAD_TEST
     : resume.isPastPaper
     ? PAST_PAPERS.find((p) => p.id === resume.tsId)
+    : resume.isIntl
+    ? (resume.intlKind === "paper"
+        ? INTERNATIONAL_PAPERS.find((p) => p.id === resume.tsId)
+        : resume.intlKind === "mock"
+        ? INTERNATIONAL_MOCK
+        : ALL_INTL_THINKSHEETS.find((x) => x.ts.id === resume.tsId)?.ts)
     : WORLDS[resume.worldIdx]?.thinksheets.find((t) => t.id === resume.tsId);
   if (!ts) return null;
   return {
     worldIdx: resume.worldIdx,
-    activeThinksheet: { worldIdx: resume.worldIdx, ts, isOlympiad: !!resume.isOlympiad, isPastPaper: !!resume.isPastPaper },
+    activeThinksheet: {
+      worldIdx: resume.worldIdx, ts, isOlympiad: !!resume.isOlympiad, isPastPaper: !!resume.isPastPaper,
+      isIntl: !!resume.isIntl, intlKind: resume.intlKind || null,
+    },
     session: resume.session,
   };
 }
@@ -546,6 +797,7 @@ export default function App() {
   const [view, setView] = useState(INITIAL_RESUME ? "player" : "home"); // home | world | player | complete | parent | olympiadIntro | pastPapers | worksheets
   const [profile, setProfile] = useState(INITIAL_APP_STATE.profile);
   const [activeWorldIdx, setActiveWorldIdx] = useState(INITIAL_RESUME ? INITIAL_RESUME.worldIdx : 0);
+  const [activeIntlZoneIdx, setActiveIntlZoneIdx] = useState(0);
   const [activeThinksheet, setActiveThinksheet] = useState(INITIAL_RESUME ? INITIAL_RESUME.activeThinksheet : null); // { worldIdx, tsIdx, ts, isOlympiad }
   const [session, setSession] = useState(INITIAL_RESUME ? INITIAL_RESUME.session : null);
   const [lastResult, setLastResult] = useState(null);
@@ -554,7 +806,8 @@ export default function App() {
     const resume = view === "player" && activeThinksheet && session
       ? {
           worldIdx: activeThinksheet.worldIdx, tsId: activeThinksheet.ts.id,
-          isOlympiad: !!activeThinksheet.isOlympiad, isPastPaper: !!activeThinksheet.isPastPaper, session,
+          isOlympiad: !!activeThinksheet.isOlympiad, isPastPaper: !!activeThinksheet.isPastPaper,
+          isIntl: !!activeThinksheet.isIntl, intlKind: activeThinksheet.intlKind || null, session,
         }
       : null;
     saveAppState({ profile, resume });
@@ -631,8 +884,8 @@ export default function App() {
 
   /* ---------- actions ---------- */
 
-  function startThinksheet(worldIdx, ts, isOlympiad = false, isPastPaper = false) {
-    setActiveThinksheet({ worldIdx, ts, isOlympiad, isPastPaper });
+  function startThinksheet(worldIdx, ts, isOlympiad = false, isPastPaper = false, isIntl = false, intlKind = null) {
+    setActiveThinksheet({ worldIdx, ts, isOlympiad, isPastPaper, isIntl, intlKind });
     setSession({
       qIdx: 0,
       answers: [],
@@ -678,7 +931,7 @@ export default function App() {
   }
 
   function finishThinksheet() {
-    const { ts, worldIdx, isOlympiad, isPastPaper } = activeThinksheet;
+    const { ts, worldIdx, isOlympiad, isPastPaper, isIntl, intlKind } = activeThinksheet;
     const total = ts.questions.length;
     const correct = session.correctCount;
     const accuracy = Math.round((correct / total) * 100);
@@ -692,9 +945,34 @@ export default function App() {
       const newBadges = [...p.badges];
       const newCompleted = { ...p.completed };
       const newPastPapers = { ...p.pastPapers };
+      const newIntl = {
+        zones: { ...p.international.zones },
+        papers: { ...p.international.papers },
+        mockDone: p.international.mockDone,
+        mockScore: p.international.mockScore,
+      };
       if (isPastPaper) {
         newPastPapers[ts.id] = { accuracy, stars, correct, total, year: ts.year };
         if (Object.keys(newPastPapers).length === PAST_PAPERS.length && !newBadges.includes("timeCapsule")) newBadges.push("timeCapsule");
+      } else if (isIntl) {
+        if (intlKind === "paper") {
+          newIntl.papers[ts.id] = { accuracy, stars, correct, total };
+          if (Object.keys(newIntl.papers).length === INTERNATIONAL_PAPERS.length && !newBadges.includes("intlPaperMaster")) newBadges.push("intlPaperMaster");
+        } else if (intlKind === "mock") {
+          newIntl.mockDone = true;
+          newIntl.mockScore = { accuracy, correct, total, timeTakenSec };
+          if (accuracy >= 70 && !newBadges.includes("intlChampion")) newBadges.push("intlChampion");
+        } else {
+          const zone = INTERNATIONAL_ZONES[worldIdx];
+          newIntl.zones[ts.id] = { accuracy, stars, correct, total, difficulty: ts.difficulty, category: zone?.category };
+          if (Object.keys(p.international.zones).length === 0 && !newBadges.includes("intlExplorer")) newBadges.push("intlExplorer");
+          if (zone && zone.thinksheets.every((t) => newIntl.zones[t.id]) && !newBadges.includes(zone.id + "Master")) {
+            newBadges.push(zone.id + "Master");
+          }
+          if (Object.keys(newIntl.zones).length === TOTAL_INTL_THINKSHEETS && !newBadges.includes("internationalReady")) {
+            newBadges.push("internationalReady");
+          }
+        }
       } else if (!isOlympiad) {
         newCompleted[ts.id] = {
           accuracy, stars, correct, total,
@@ -716,6 +994,7 @@ export default function App() {
         points: p.points + earnedPoints,
         completed: newCompleted,
         pastPapers: newPastPapers,
+        international: newIntl,
         olympiadDone: isOlympiad ? true : p.olympiadDone,
         olympiadScore: isOlympiad ? { accuracy, correct, total, timeTakenSec } : p.olympiadScore,
         bestStreak: Math.max(p.bestStreak, session.bestStreakThisSession),
@@ -723,7 +1002,7 @@ export default function App() {
       };
     });
 
-    setLastResult({ ts, worldIdx, isOlympiad, isPastPaper, accuracy, stars, correct, total, earnedPoints, timeTakenSec });
+    setLastResult({ ts, worldIdx, isOlympiad, isPastPaper, isIntl, intlKind, accuracy, stars, correct, total, earnedPoints, timeTakenSec });
     setView("complete");
   }
 
@@ -794,6 +1073,30 @@ export default function App() {
         <WorksheetsView profile={profile} setProfile={setProfile} setView={setView} />
       )}
 
+      {view === "intlHome" && (
+        <IntlHomeView
+          profile={profile} setView={setView} setActiveIntlZoneIdx={setActiveIntlZoneIdx}
+        />
+      )}
+
+      {view === "intlZone" && (
+        <IntlZoneView
+          zone={INTERNATIONAL_ZONES[activeIntlZoneIdx]} zoneIdx={activeIntlZoneIdx} profile={profile}
+          startThinksheet={startThinksheet} setView={setView}
+        />
+      )}
+
+      {view === "intlPapers" && (
+        <IntlPapersView profile={profile} setView={setView} startThinksheet={startThinksheet} />
+      )}
+
+      {view === "intlMockIntro" && (
+        <IntlMockIntroView
+          profile={profile} setView={setView}
+          startThinksheet={() => startThinksheet(-4, INTERNATIONAL_MOCK, false, false, true, "mock")}
+        />
+      )}
+
       {view === "olympiadIntro" && (
         <OlympiadIntroView
           unlocked={olympiadUnlocked} completedCount={completedCount} setView={setView}
@@ -841,6 +1144,23 @@ function HomeView({ profile, setView, activeWorldIdx, setActiveWorldIdx, isWorld
           <StatChip icon={<Trophy size={15} />} color="#FFC53D" value={profile.badges.length} label="badges" />
           <StatChip icon={<Flame size={15} />} color="#FF6B6B" value={profile.bestStreak} label="best streak" />
         </div>
+
+        <button onClick={() => setView("intlHome")} style={{
+          display: "flex", alignItems: "center", gap: 12, width: "100%", textAlign: "left", marginTop: 16,
+          background: "linear-gradient(90deg, #6C5CE733, #E6394633)", border: "2px solid #6C5CE766",
+          borderRadius: 18, padding: "12px 14px", cursor: "pointer",
+        }}>
+          <div className="floaty" style={{ fontSize: 26 }}>🌍</div>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ color: "#fff", fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: 14 }}>
+              Zonal cleared — International Round in January! 🎉
+            </div>
+            <div style={{ color: "rgba(255,255,255,0.65)", fontSize: 11.5, marginTop: 1 }}>
+              Tap to open the International Zone and start prepping
+            </div>
+          </div>
+          <ChevronRight size={18} color="rgba(255,255,255,0.6)" />
+        </button>
       </div>
 
       {/* world map */}
@@ -918,6 +1238,12 @@ function HomeView({ profile, setView, activeWorldIdx, setActiveWorldIdx, isWorld
           subtitle={olympiadUnlocked ? "Your mock test is ready" : `Complete ${4 - completedCount} more ThinkSheet${4 - completedCount === 1 ? "" : "s"} to unlock`}
           emoji="🏆" color="#FFC53D" locked={!olympiadUnlocked}
           onClick={() => setView("olympiadIntro")}
+        />
+        <BigCard
+          title="International Zone"
+          subtitle="Advanced sections, mock test & practice sets for the January round"
+          emoji="🌍" color="#6C5CE7"
+          onClick={() => setView("intlHome")}
         />
         <BigCard
           title="Past Papers Vault"
@@ -1025,6 +1351,199 @@ function PastPapersView({ profile, setView, startThinksheet }) {
             />
           );
         })}
+      </div>
+    </div>
+  );
+}
+
+/* ============================== INTERNATIONAL ZONE ============================== */
+
+function IntlHomeView({ profile, setView, setActiveIntlZoneIdx }) {
+  const intl = profile.international;
+  const zonesDone = Object.keys(intl.zones).length;
+  const papersDone = Object.keys(intl.papers).length;
+
+  return (
+    <div style={{ maxWidth: 480, margin: "0 auto", paddingBottom: 40 }}>
+      <div style={{ padding: "20px 20px 10px" }}>
+        <button onClick={() => setView("home")} style={{
+          background: "rgba(255,255,255,0.14)", border: "none", borderRadius: 12, padding: "8px 10px", color: "#fff", cursor: "pointer",
+        }}>
+          <ArrowLeft size={16} />
+        </button>
+        <div style={{ textAlign: "center", marginTop: 16 }}>
+          <div className="floaty" style={{ fontSize: 50 }}>🌍</div>
+          <div style={{ color: "#fff", fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: 24, marginTop: 8 }}>
+            International Zone
+          </div>
+          <div style={{ color: "rgba(255,255,255,0.65)", fontSize: 13.5, marginTop: 6, maxWidth: 340, margin: "6px auto 0" }}>
+            Congratulations on clearing the Zonal round! Here's a step up in difficulty to get ready for the
+            International round in January — harder sections, a sectioned mock test, and fresh practice sets.
+          </div>
+        </div>
+        <div style={{ display: "flex", gap: 8, marginTop: 16, justifyContent: "center", flexWrap: "wrap" }}>
+          <StatChip icon={<Sparkles size={15} />} color="#6C5CE7" value={`${zonesDone}/${TOTAL_INTL_THINKSHEETS}`} label="zone sheets" />
+          <StatChip icon={<FileText size={15} />} color="#4EA8DE" value={`${papersDone}/${INTERNATIONAL_PAPERS.length}`} label="practice sets" />
+          <StatChip icon={<Crown size={15} />} color="#FFC53D" value={intl.mockDone ? `${intl.mockScore.accuracy}%` : "—"} label="mock score" />
+        </div>
+      </div>
+
+      <div style={{ background: "#F6F5FB", borderRadius: "28px 28px 0 0", marginTop: 18, padding: "22px 20px 30px", display: "flex", flexDirection: "column", gap: 12 }}>
+        <div style={{ color: "#6B6B85", fontSize: 12, fontWeight: 700, marginBottom: -4 }}>ADVANCED SECTIONS</div>
+        {INTERNATIONAL_ZONES.map((z, zi) => {
+          const doneCount = z.thinksheets.filter((ts) => intl.zones[ts.id]).length;
+          return (
+            <BigCard
+              key={z.id}
+              title={z.name}
+              subtitle={`${z.category} · ${doneCount}/${z.thinksheets.length} done`}
+              emoji={z.emoji} color={z.color}
+              onClick={() => { setActiveIntlZoneIdx(zi); setView("intlZone"); }}
+            />
+          );
+        })}
+        <div style={{ color: "#6B6B85", fontSize: 12, fontWeight: 700, margin: "6px 0 -4px" }}>TEST YOURSELF</div>
+        <BigCard
+          title="International Mock Test"
+          subtitle={intl.mockDone ? `Last score: ${intl.mockScore.correct}/${intl.mockScore.total} (${intl.mockScore.accuracy}%)` : "16 questions across 4 sections, full exam style"}
+          emoji="🏅" color="#FFC53D"
+          onClick={() => setView("intlMockIntro")}
+        />
+        <BigCard
+          title="International Practice Sets"
+          subtitle={`${INTERNATIONAL_PAPERS.length} full-length sets mixing every section`}
+          emoji="📄" color="#4EA8DE"
+          onClick={() => setView("intlPapers")}
+        />
+      </div>
+    </div>
+  );
+}
+
+function IntlZoneView({ zone, zoneIdx, profile, startThinksheet, setView }) {
+  return (
+    <div style={{ maxWidth: 480, margin: "0 auto", paddingBottom: 40 }}>
+      <div style={{ padding: "20px 20px 10px" }}>
+        <button onClick={() => setView("intlHome")} style={{
+          background: "rgba(255,255,255,0.14)", border: "none", borderRadius: 12, padding: "8px 10px", color: "#fff", cursor: "pointer",
+        }}>
+          <ArrowLeft size={16} />
+        </button>
+        <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 16 }}>
+          <div style={{ width: 56, height: 56, borderRadius: 18, background: zone.color + "33", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 30 }}>
+            {zone.emoji}
+          </div>
+          <div>
+            <div style={{ color: "#fff", fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: 22 }}>{zone.name}</div>
+            <div style={{ color: "rgba(255,255,255,0.6)", fontSize: 13 }}>{zone.blurb}</div>
+          </div>
+        </div>
+      </div>
+
+      <div style={{ background: "#F6F5FB", borderRadius: "28px 28px 0 0", marginTop: 16, padding: "22px 20px 30px", display: "flex", flexDirection: "column", gap: 12 }}>
+        {zone.thinksheets.map((ts) => {
+          const done = profile.international.zones[ts.id];
+          return (
+            <BigCard
+              key={ts.id}
+              title={ts.title}
+              subtitle={`${ts.difficulty} · ${ts.questions.length} questions`}
+              emoji={done ? "✅" : "📘"}
+              color={zone.color}
+              onClick={() => startThinksheet(zoneIdx, ts, false, false, true, "zone")}
+              footer={done ? <StarsRow count={done.stars} size={16} /> : null}
+            />
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function IntlPapersView({ profile, setView, startThinksheet }) {
+  const doneCount = INTERNATIONAL_PAPERS.filter((p) => profile.international.papers[p.id]).length;
+
+  return (
+    <div style={{ maxWidth: 480, margin: "0 auto", paddingBottom: 40 }}>
+      <div style={{ padding: "20px 20px 10px" }}>
+        <button onClick={() => setView("intlHome")} style={{
+          background: "rgba(255,255,255,0.14)", border: "none", borderRadius: 12, padding: "8px 10px", color: "#fff", cursor: "pointer",
+        }}>
+          <ArrowLeft size={16} />
+        </button>
+        <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 16 }}>
+          <div style={{ width: 56, height: 56, borderRadius: 18, background: "#4EA8DE33", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 30 }}>
+            📄
+          </div>
+          <div>
+            <div style={{ color: "#fff", fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: 22 }}>International Practice Sets</div>
+            <div style={{ color: "rgba(255,255,255,0.6)", fontSize: 13 }}>
+              Full-length sets mixing reasoning, maths, everyday maths & achievers questions
+            </div>
+          </div>
+        </div>
+        <div style={{ color: "rgba(255,255,255,0.55)", fontSize: 12, fontWeight: 700, marginTop: 12 }}>
+          {doneCount} / {INTERNATIONAL_PAPERS.length} sets completed
+        </div>
+      </div>
+
+      <div style={{ background: "#F6F5FB", borderRadius: "28px 28px 0 0", marginTop: 16, padding: "22px 20px 30px", display: "flex", flexDirection: "column", gap: 12 }}>
+        {INTERNATIONAL_PAPERS.map((paper) => {
+          const done = profile.international.papers[paper.id];
+          return (
+            <BigCard
+              key={paper.id}
+              title={paper.title}
+              subtitle={`${paper.questions.length} questions · ${paper.difficulty}`}
+              emoji={done ? "✅" : "📄"}
+              color="#4EA8DE"
+              onClick={() => startThinksheet(-3, paper, false, false, true, "paper")}
+              footer={done ? <StarsRow count={done.stars} size={16} /> : null}
+            />
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function IntlMockIntroView({ profile, setView, startThinksheet }) {
+  const mock = profile.international;
+  return (
+    <div style={{ maxWidth: 480, margin: "0 auto", minHeight: "100vh", padding: "20px 20px 40px", display: "flex", flexDirection: "column" }}>
+      <button onClick={() => setView("intlHome")} style={{
+        alignSelf: "flex-start", background: "rgba(255,255,255,0.14)", border: "none", borderRadius: 12, padding: "8px 10px", color: "#fff", cursor: "pointer",
+      }}>
+        <ArrowLeft size={16} />
+      </button>
+
+      <div style={{ textAlign: "center", marginTop: 30 }}>
+        <div className="floaty" style={{ fontSize: 64 }}>🏅</div>
+        <div style={{ color: "#fff", fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: 26, marginTop: 10 }}>International Mock Test</div>
+        <div style={{ color: "rgba(255,255,255,0.65)", fontSize: 14, marginTop: 6, maxWidth: 320, margin: "6px auto 0" }}>
+          Full exam-style mock with 4 sections: Logical Reasoning, Mathematical Reasoning, Everyday Mathematics,
+          and the toughest Achievers Section questions.
+        </div>
+      </div>
+
+      <div style={{ background: "#fff", borderRadius: 22, padding: 20, marginTop: 30 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, color: "#2EC4B6", fontWeight: 700, fontSize: 14 }}>
+          <Crown size={18} /> Ready whenever you are
+        </div>
+        <div style={{ fontSize: 13, color: "#6B6B85", marginTop: 8 }}>
+          {INTERNATIONAL_MOCK.questions.length} questions · {INTERNATIONAL_MOCK.difficulty} difficulty · Every question gets a full explanation, even the ones you get right.
+        </div>
+        {mock.mockDone && (
+          <div style={{ marginTop: 12, background: "#F6F5FB", borderRadius: 14, padding: 12, fontSize: 13, color: "#3A3A55" }}>
+            Last score: <b>{mock.mockScore.correct}/{mock.mockScore.total}</b> ({mock.mockScore.accuracy}%)
+          </div>
+        )}
+        <button onClick={startThinksheet} style={{
+          marginTop: 16, width: "100%", background: "#FFC53D", color: "#1B1B3F", border: "none", borderRadius: 16,
+          padding: "15px 20px", fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: 16, cursor: "pointer", boxShadow: "0 4px 0 #C99000",
+        }}>
+          {mock.mockDone ? "Retake Mock Test" : "Start Mock Test"} 🚀
+        </button>
       </div>
     </div>
   );
@@ -1217,7 +1736,7 @@ function WorksheetsView({ profile, setProfile, setView }) {
 /* ============================== PLAYER ============================== */
 
 function PlayerView({ activeThinksheet, session, selectAnswer, nextQuestion, setView }) {
-  const { ts, isOlympiad, isPastPaper } = activeThinksheet;
+  const { ts, isOlympiad, isPastPaper, isIntl } = activeThinksheet;
   const q = ts.questions[session.qIdx];
   const total = ts.questions.length;
   const pct = Math.round(((session.qIdx) / total) * 100);
@@ -1237,14 +1756,14 @@ function PlayerView({ activeThinksheet, session, selectAnswer, nextQuestion, set
           <button onClick={() => setView("home")} style={{ background: "#EDEDF4", border: "none", borderRadius: 12, padding: "7px 9px", cursor: "pointer" }}>
             <X size={16} color="#6B6B85" />
           </button>
-          <div style={{ flex: 1 }}><ProgressBar pct={pct} color={isOlympiad ? "#FFC53D" : isPastPaper ? "#4EA8DE" : "#2EC4B6"} /></div>
+          <div style={{ flex: 1 }}><ProgressBar pct={pct} color={isOlympiad ? "#FFC53D" : isPastPaper ? "#4EA8DE" : isIntl ? "#6C5CE7" : "#2EC4B6"} /></div>
           <div style={{ display: "flex", alignItems: "center", gap: 4, color: "#6B6B85", fontSize: 12, fontWeight: 700 }}>
             <Flame size={14} color="#FF6B6B" /> {session.streak}
           </div>
         </div>
         <div style={{ marginTop: 8, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div style={{ fontSize: 12, fontWeight: 700, color: "#9B9BB5" }}>
-            {isOlympiad ? "🏆 " : isPastPaper ? "📚 " : ""}Question {session.qIdx + 1} of {total} &middot; {ts.difficulty}
+            {isOlympiad ? "🏆 " : isPastPaper ? "📚 " : isIntl ? "🌍 " : ""}Question {session.qIdx + 1} of {total} &middot; {ts.difficulty}
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 12, fontWeight: 700, color: "#9B9BB5" }}>
             <Clock size={13} color="#4EA8DE" /> {timeStr}
@@ -1342,7 +1861,7 @@ function PlayerView({ activeThinksheet, session, selectAnswer, nextQuestion, set
 /* ============================== COMPLETE ============================== */
 
 function CompleteView({ result, setView, startThinksheet, worlds, activeWorldIdx, profile }) {
-  const { ts, worldIdx, isOlympiad, isPastPaper, accuracy, stars, correct, total, earnedPoints, timeTakenSec } = result;
+  const { ts, worldIdx, isOlympiad, isPastPaper, isIntl, intlKind, accuracy, stars, correct, total, earnedPoints, timeTakenSec } = result;
   const mins = Math.floor(timeTakenSec / 60), secs = timeTakenSec % 60;
   const mistakes = total - correct;
   const skillsTouched = [...new Set(ts.questions.map((q) => q.skill))];
@@ -1350,9 +1869,9 @@ function CompleteView({ result, setView, startThinksheet, worlds, activeWorldIdx
   return (
     <div style={{ maxWidth: 480, margin: "0 auto", minHeight: "100vh", display: "flex", flexDirection: "column", padding: "40px 20px" }}>
       <div className="pop" style={{ textAlign: "center" }}>
-        <div style={{ fontSize: 56 }}>{isOlympiad ? "🏆" : isPastPaper ? "📚" : accuracy >= 90 ? "🌟" : accuracy >= 70 ? "🎉" : "💪"}</div>
+        <div style={{ fontSize: 56 }}>{isOlympiad ? "🏆" : isPastPaper ? "📚" : isIntl ? "🌍" : accuracy >= 90 ? "🌟" : accuracy >= 70 ? "🎉" : "💪"}</div>
         <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: 24, color: "#1B1B3F", marginTop: 8 }}>
-          {isOlympiad ? "Olympiad Score!" : isPastPaper ? "Practice Paper Complete!" : "ThinkSheet Complete!"}
+          {isOlympiad ? "Olympiad Score!" : isPastPaper ? "Practice Paper Complete!" : isIntl ? (intlKind === "mock" ? "International Mock Complete!" : intlKind === "paper" ? "Practice Set Complete!" : "International ThinkSheet Complete!") : "ThinkSheet Complete!"}
         </div>
         <div style={{ color: "#6B6B85", fontSize: 14, marginTop: 2 }}>{ts.title}</div>
         <div style={{ display: "flex", justifyContent: "center", marginTop: 12 }}>
@@ -1385,13 +1904,13 @@ function CompleteView({ result, setView, startThinksheet, worlds, activeWorldIdx
       <div style={{ flex: 1 }} />
 
       <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 24 }}>
-        <button onClick={() => setView(isPastPaper ? "pastPapers" : "home")} style={{
+        <button onClick={() => setView(isIntl ? (intlKind === "paper" ? "intlPapers" : "intlHome") : isPastPaper ? "pastPapers" : "home")} style={{
           background: "#1B1B3F", color: "#fff", border: "none", borderRadius: 16, padding: "15px 20px",
           fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: 16, cursor: "pointer", boxShadow: "0 4px 0 #0f0f28",
         }}>
-          {isPastPaper ? "Back to Past Papers" : isOlympiad ? "Back to Adventure" : "Continue Adventure"} <Rocket size={16} style={{ verticalAlign: -3, marginLeft: 6 }} />
+          {isIntl ? (intlKind === "paper" ? "Back to Practice Sets" : "Back to International Zone") : isPastPaper ? "Back to Past Papers" : isOlympiad ? "Back to Adventure" : "Continue Adventure"} <Rocket size={16} style={{ verticalAlign: -3, marginLeft: 6 }} />
         </button>
-        <button onClick={() => startThinksheet(worldIdx, ts, isOlympiad, isPastPaper)} style={{
+        <button onClick={() => startThinksheet(worldIdx, ts, isOlympiad, isPastPaper, isIntl, intlKind)} style={{
           background: "#fff", color: "#1B1B3F", border: "2px solid #EDEDF4", borderRadius: 16, padding: "13px 20px",
           fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: 14, cursor: "pointer", display: "flex",
           alignItems: "center", justifyContent: "center", gap: 6,
@@ -1481,6 +2000,14 @@ const BADGE_LABELS = {
   streakStar: { emoji: "🔥", label: "5-Streak Star" },
   olympiadChampion: { emoji: "👑", label: "Olympiad Champion" },
   timeCapsule: { emoji: "📚", label: "Time Capsule Champion" },
+  intlExplorer: { emoji: "🌍", label: "International Explorer" },
+  reasoningRealmMaster: { emoji: "🧭", label: "Reasoning Realm Master" },
+  mathzoneAdvancedMaster: { emoji: "🧮", label: "Mathzone Master" },
+  everydayChampionsMaster: { emoji: "🛒", label: "Everyday Champion" },
+  achieversPeakMaster: { emoji: "⛰️", label: "Achievers Peak Master" },
+  internationalReady: { emoji: "🏳️", label: "International Ready" },
+  intlPaperMaster: { emoji: "📄", label: "Practice Set Master" },
+  intlChampion: { emoji: "🏅", label: "International Mock Champion" },
 };
 
 function ParentView({ profile, completedCount, overallAccuracy, categoryStats, highestDifficulty, readinessPct, practiceTarget, setView, resetProgress }) {
@@ -1510,6 +2037,25 @@ function ParentView({ profile, completedCount, overallAccuracy, categoryStats, h
           <div style={{ fontSize: 13, fontWeight: 700, color: "#1B1B3F" }}>🎯 Olympiad Readiness</div>
           <div style={{ marginTop: 10 }}><ProgressBar pct={readinessPct} color="#FFC53D" /></div>
           <div style={{ fontSize: 12, color: "#9B9BB5", marginTop: 6 }}>{readinessPct}% — based on ThinkSheets completed and mock test attempt</div>
+        </div>
+
+        <div style={{ background: "#fff", borderRadius: 18, padding: 18, marginTop: 12 }}>
+          <div style={{ fontSize: 13, fontWeight: 700, color: "#1B1B3F" }}>🌍 International Round Prep (January)</div>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginTop: 12 }}>
+            <PStat label="Zone ThinkSheets" value={`${Object.keys(profile.international.zones).length} / ${TOTAL_INTL_THINKSHEETS}`} />
+            <PStat label="Practice Sets" value={`${Object.keys(profile.international.papers).length} / ${INTERNATIONAL_PAPERS.length}`} />
+          </div>
+          <div style={{ marginTop: 10, fontSize: 12, color: "#9B9BB5" }}>
+            {profile.international.mockDone
+              ? `International mock test: ${profile.international.mockScore.correct}/${profile.international.mockScore.total} (${profile.international.mockScore.accuracy}%)`
+              : "International mock test not attempted yet"}
+          </div>
+          <button onClick={() => setView("intlHome")} style={{
+            marginTop: 12, width: "100%", background: "#F6F5FB", border: "none", borderRadius: 12,
+            padding: "10px 12px", fontSize: 13, fontWeight: 700, color: "#6C5CE7", cursor: "pointer",
+          }}>
+            Open International Zone →
+          </button>
         </div>
 
         <div style={{ background: "#fff", borderRadius: 18, padding: 18, marginTop: 12 }}>
